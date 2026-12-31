@@ -67,4 +67,4 @@ Windows: `Installer\build-windows.bat` (Visual Studio 2022). Si está Inno Setup
 
 ## Licencia
 
-El código se distribuye bajo AGPLv3 (`LICENSE`), la licencia abierta de JUCE. Para venderlo cerrado hace falta una licencia comercial de JUCE. Tipografía: Barlow Semi Condensed (SIL OFL). «VD Audio» y los códigos de fabricante son provisionales: decídelos antes de publicar, porque cambiarlos rompe los proyectos guardados.
+El código se distribuye bajo AGPLv3 (`LICENSE`), la licencia abierta de JUCE. Para distribuirlo con el código cerrado hace falta la licencia propia de JUCE (consulta sus condiciones en juce.com). Tipografía: Barlow Semi Condensed (SIL OFL). El fabricante es «VD Audio» (códigos `VdAu` y `Hndo`). No los cambies en versiones futuras: los proyectos guardados dejarían de encontrar el plugin.
