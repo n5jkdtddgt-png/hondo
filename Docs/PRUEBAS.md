@@ -1,6 +1,6 @@
 # Pruebas
 
-Hondo 1.0.0, binario universal (arm64 y x86_64), 31 de diciembre de 2026, MacBook Air con macOS 27.3.1. Todo lo de las tres primeras secciones se ha ejecutado sobre el binario entregado.
+Hondo 1.0.0, binario universal (arm64 y x86_64), 31 de diciembre de 2026, MacBook Air con macOS 27.3.1. Salvo donde se indica Windows, todo se ha medido con el binario de macOS.
 
 ## Resumen
 
@@ -12,7 +12,8 @@ Hondo 1.0.0, binario universal (arm64 y x86_64), 31 de diciembre de 2026, MacBoo
 | pluginval, nivel 10 (el máximo), VST3 | SUCCESS |
 | `auval -v aufx Hndo VdAu`, AU | AU VALIDATION SUCCEEDED |
 | FL Studio 2026 en macOS | Carga, procesa y responde a los controles (detalle abajo) |
-| **Windows 10/11** | **Sin compilar ni probar** |
+| Windows Server 2022 x64, en GitHub | Compila; pasan las tres pruebas (DSP, interfaz y host) y pluginval nivel 10 |
+| **FL Studio en Windows** | **Sin probar** |
 | **Comparación con RBass** | **Sin hacer: no está instalado** |
 
 ## Motor de audio
@@ -72,9 +73,13 @@ Comprobado:
 
 Sin comprobar dentro de FL: una curva de automatización en reproducción, y guardar y reabrir un proyecto. Las dos cosas sí pasan en el host de pruebas, en pluginval y en auval.
 
+## Windows
+
+Se compila con Visual Studio 2022 en cada cambio de código. Además de las pruebas, se comprueba que el plugin no depende de las librerías de Visual C++, para que cargue en un PC que no las tenga. Las tablas de material musical y de CPU no se han repetido allí.
+
 ## Lo que falta por probar
 
-1. **Windows y FL Studio en Windows.** El `.bat`, el instalador de Inno Setup y el flujo de GitHub están escritos, pero nunca se han ejecutado.
+1. **FL Studio en Windows, y Windows 10/11 de escritorio.** El VST3 se ha compilado y validado en un servidor de GitHub. El instalador se crea sin errores, pero no se ha ejecutado, y tampoco `build-windows.bat`.
 2. **RBass.** Con una copia legítima, usa la misma pista en los dos, iguala el volumen con Output y ajusta Intensity de oído: las escalas no tienen por qué coincidir.
 3. **Escucha crítica.** Todo lo anterior son mediciones. Los presets están ajustados por medida, no de oído ni con grabaciones reales.
 4. **Otros DAW.** Solo FL Studio.

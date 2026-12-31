@@ -4,7 +4,7 @@ Refuerzo de graves por armónicos. Hondo sigue la nota grave, crea sus armónico
 
 ![Interfaz](Docs/img/interfaz.png)
 
-VST3 y AU · macOS 12+ (Apple Silicon e Intel) · código preparado para Windows 10/11 x64 · mono, mono a estéreo y estéreo · 44,1 a 192 kHz
+VST3 y AU · macOS 12+ (Apple Silicon e Intel) · Windows 10/11 x64 (VST3) · mono, mono a estéreo y estéreo · 44,1 a 192 kHz
 
 La filosofía de trabajo es la que documenta el manual público de Waves Renaissance Bass: Frequency, Intensity, Original Bass In/Out y salida. El algoritmo, el código, la gráfica, el nombre y los presets son propios. Hondo no está asociado a Waves ni suena idéntico a RBass: ver [Docs/DSP.md](Docs/DSP.md#límites-conocidos).
 
@@ -16,7 +16,7 @@ La filosofía de trabajo es la que documenta el manual público de Waves Renaiss
 xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Hondo.vst3 ~/Library/Audio/Plug-Ins/Components/Hondo.component
 ```
 
-**Windows.** Hay que compilarlo allí (abajo). Después, ejecuta el instalador o copia `Hondo.vst3` a `C:\Program Files\Common Files\VST3`.
+**Windows.** Ejecuta `Hondo-1.0.0-Windows-x64-Setup.exe`, o copia la carpeta `Hondo.vst3` a `C:\Program Files\Common Files\VST3`. No necesita nada más instalado. El instalador no lleva firma comercial, así que Windows SmartScreen puede avisar: Más información > Ejecutar de todas formas.
 
 **FL Studio.** Options > Manage plugins > Find installed plugins. Hondo aparece como efecto; cárgalo en una pista del Mixer.
 
@@ -52,7 +52,7 @@ CMake 3.22+ y un compilador C++17. JUCE 9.0.7 se descarga solo, o indica una cop
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel && ctest --test-dir build --output-on-failure
 ```
 
-Windows: `Installer\build-windows.bat` (Visual Studio 2022). Si está Inno Setup 6, crea también el instalador. `.github/workflows/build.yml` hace lo mismo en GitHub sin necesitar un PC con Windows.
+Windows: `Installer\build-windows.bat` (Visual Studio 2022). Si está Inno Setup 6, crea también el instalador. `.github/workflows/build.yml` hace lo mismo en GitHub con cada cambio de código, sin necesitar un PC con Windows.
 
 ## Carpetas
 
