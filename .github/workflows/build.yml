@@ -1,7 +1,10 @@
 # Builds, tests and packages Hondo. Windows runs on every push; macOS only when
 # started by hand, because its minutes cost ten times more in private repositories.
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths-ignore: ['**.md', 'Docs/**']
+  workflow_dispatch:
 permissions:
   contents: read
 
@@ -10,10 +13,16 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cmake -B build -G "Visual Studio 17 2022" -A x64
       - run: cmake --build build --config Release --parallel
       - run: ctest --test-dir build -C Release --output-on-failure
+      - name: Needs no Visual C++ redistributable
+        run: |
+          $dll = 'build/Hondo_artefacts/Release/VST3/Hondo.vst3/Contents/x86_64-win/Hondo.vst3'
+          $text = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes("$pwd/$dll"))
+          if ($text -match '(MSVCP|VCRUNTIME)140[_0-9]*\.dll') { Write-Error "Depends on $($Matches[0])"; exit 1 }
+          'ok'
       - name: pluginval, strictness 10
         run: |
           Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip
@@ -25,18 +34,18 @@ jobs:
         run: |
           choco install innosetup --no-progress -y
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" Installer\hondo.iss
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Hondo-Windows-x64
           path: |
-            build/Hondo_artefacts/Release/VST3
+            build/Hondo_artefacts/Release/VST3/Hondo.vst3
             dist/Hondo-*-Windows-x64-Setup.exe
 
   macos:
     if: github.event_name == 'workflow_dispatch'
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --parallel
       - run: ctest --test-dir build --output-on-failure
@@ -45,5 +54,5 @@ jobs:
           ditto build/Hondo_artefacts/Release/VST3 dist/VST3
           ditto build/Hondo_artefacts/Release/AU dist/AU
           ditto -c -k dist Hondo-macOS.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with: { name: Hondo-macOS-universal, path: Hondo-macOS.zip }
