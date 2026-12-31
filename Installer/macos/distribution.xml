@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Hondo 1.0.0</title>
+    <welcome file="welcome.html"/>
+    <license file="license.txt"/>
+    <conclusion file="conclusion.html"/>
+    <options customize="allow" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="true" enable_localSystem="false"/>
+    <volume-check><allowed-os-versions><os-version min="12.0"/></allowed-os-versions></volume-check>
+    <choices-outline><line choice="vst3"/><line choice="au"/></choices-outline>
+    <choice id="vst3" title="VST3" description="Para FL Studio y la mayoría de programas."><pkg-ref id="com.vdaudio.hondo.vst3"/></choice>
+    <choice id="au" title="Audio Unit" description="Para Logic Pro, GarageBand y otros programas de Mac."><pkg-ref id="com.vdaudio.hondo.au"/></choice>
+    <pkg-ref id="com.vdaudio.hondo.vst3" version="1.0.0">vst3.pkg</pkg-ref>
+    <pkg-ref id="com.vdaudio.hondo.au" version="1.0.0">au.pkg</pkg-ref>
+</installer-gui-script>

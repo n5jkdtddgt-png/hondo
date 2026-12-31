@@ -77,6 +77,10 @@ Sin comprobar dentro de FL: una curva de automatización en reproducción, y gua
 
 Se compila con Visual Studio 2022 en cada cambio de código. Además de las pruebas, se comprueba que el plugin no depende de las librerías de Visual C++, para que cargue en un PC que no las tenga. Las tablas de material musical y de CPU no se han repetido allí.
 
+## Instalador de macOS
+
+Probado en el Mac de desarrollo, por línea de comandos y con la ventana del instalador: no pide contraseña, deja los dos plugins idénticos a los originales y con la firma intacta, y se puede instalar encima. Después pasan el host de pruebas y auval. No se ha probado en otro Mac, ni tras descargarlo con un navegador.
+
 ## Lo que falta por probar
 
 1. **FL Studio en Windows, y Windows 10/11 de escritorio.** El VST3 se ha compilado y validado en un servidor de GitHub. El instalador se crea sin errores, pero no se ha ejecutado, y tampoco `build-windows.bat`.

@@ -55,5 +55,10 @@ jobs:
           ditto build/Hondo_artefacts/Release/VST3 dist/VST3
           ditto build/Hondo_artefacts/Release/AU dist/AU
           ditto -c -k dist Hondo-macOS.zip
+          Installer/build-macos-pkg.sh
       - uses: actions/upload-artifact@v6
-        with: { name: Hondo-macOS-universal, path: Hondo-macOS.zip }
+        with:
+          name: Hondo-macOS-universal
+          path: |
+            Hondo-macOS.zip
+            dist/Hondo-*-macOS.pkg

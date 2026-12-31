@@ -10,7 +10,9 @@ La filosofía de trabajo es la que documenta el manual público de Waves Renaiss
 
 ## Instalar
 
-**macOS.** Copia `Hondo.vst3` a `~/Library/Audio/Plug-Ins/VST3` y `Hondo.component` a `~/Library/Audio/Plug-Ins/Components`. La firma es local (ad hoc): en otro Mac, quita la cuarentena una vez:
+**macOS.** Abre `Hondo-1.0.0-macOS.pkg`. Instala el VST3 y el AU solo para tu usuario, sin pedir contraseña. No lleva firma de Apple, así que macOS lo bloquea la primera vez: ve a Ajustes del Sistema > Privacidad y seguridad y pulsa Abrir igualmente.
+
+Para instalarlo a mano, descomprime `Hondo-1.0.0-macOS.zip`, copia `Hondo.vst3` a `~/Library/Audio/Plug-Ins/VST3` y `Hondo.component` a `~/Library/Audio/Plug-Ins/Components`, y quita la cuarentena una vez:
 
 ```bash
 xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Hondo.vst3 ~/Library/Audio/Plug-Ins/Components/Hondo.component
@@ -62,7 +64,7 @@ Windows: `Installer\build-windows.bat` (Visual Studio 2022). Si está Inno Setup
 | `Source/Parameters`, `Source/Presets`, `Source/GUI` | Parámetros, presets y A/B, interfaz |
 | `Tests` | DSP, interfaz, host VST3 externo y capturas |
 | `Tools` | Diseño de la red de cuadratura, material de prueba y mediciones |
-| `Installer` | Script de Windows e instalador Inno Setup |
+| `Installer` | Instaladores de Windows (Inno Setup) y de macOS (`build-macos-pkg.sh`) |
 | `Docs` | [Diseño del DSP](Docs/DSP.md) y [pruebas](Docs/PRUEBAS.md) |
 
 ## Licencia
