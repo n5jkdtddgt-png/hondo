@@ -1,78 +1,81 @@
 # Hondo
 
-Refuerzo de graves por armónicos. Hondo sigue la nota grave, crea sus armónicos 2 a 6 y los suma a la señal (o los pone en lugar del grave). El oído reconstruye la fundamental a partir de ellos, y el bajo se entiende en altavoces que no pueden reproducirlo.
+**English** · [Español](README.es.md)
 
-![Interfaz](Docs/img/interfaz.png)
+**Make your bass audible on small speakers.** Hondo is a free, open-source bass enhancer for VST3 and AU. It follows the low note, creates harmonics 2 to 6 from it, and adds them to your sound. The ear fills in the missing low note, so the bass line still reads on phones and laptops.
 
-VST3 y AU · macOS 12+ (Apple Silicon e Intel) · Windows 10/11 x64 (VST3) · mono, mono a estéreo y estéreo · 44,1 a 192 kHz
+### [⬇ Download for Windows and macOS](https://github.com/n5jkdtddgt-png/hondo/releases/latest)
 
-La filosofía de trabajo es la que documenta el manual público de Waves Renaissance Bass: Frequency, Intensity, Original Bass In/Out y salida. El algoritmo, el código, la gráfica, el nombre y los presets son propios. Hondo no está asociado a Waves ni suena idéntico a RBass: ver [Docs/DSP.md](Docs/DSP.md#límites-conocidos).
+[![808 demo, with and without Hondo](Docs/demo/poster.png)](Docs/demo/hondo-808-demo.mp4)
 
-## Instalar
+*Click to watch the demo (27 s): the same beat without and with Hondo, first on full-range speakers, then on a simulated small speaker. The mix level does not change; the 808 alone gains about 14 dB above 150 Hz.*
 
-**macOS.** Abre `Hondo-1.0.0-macOS.pkg`. Instala el VST3 y el AU solo para tu usuario, sin pedir contraseña. No lleva firma de Apple, así que macOS lo bloquea la primera vez: ve a Ajustes del Sistema > Privacidad y seguridad y pulsa Abrir igualmente.
+![Hondo's window](Docs/img/interfaz.png)
 
-Para instalarlo a mano, descomprime `Hondo-1.0.0-macOS.zip`, copia `Hondo.vst3` a `~/Library/Audio/Plug-Ins/VST3` y `Hondo.component` a `~/Library/Audio/Plug-Ins/Components`, y quita la cuarentena una vez:
+- **Windows 10/11** (64-bit, VST3) and **macOS 12 or later** (Apple Silicon and Intel, VST3 and AU)
+- Tuned harmonics only: nothing above the 6th, and no stray tones when two notes overlap
+- 10 presets, A/B compare, live display of the note and its harmonics
+- 64 samples of latency at 44.1/48 kHz, under 1 % of one CPU core
+
+## Install
+
+**Windows.** Run `Hondo-1.0.0-Windows-x64-Setup.exe`. The installer is not code-signed, so SmartScreen may warn you: choose More info > Run anyway.
+
+**macOS.** Open `Hondo-1.0.0-macOS.pkg`. It installs for your user only and asks for no password. It is not signed by Apple, so macOS blocks it the first time: go to System Settings > Privacy & Security and choose Open Anyway.
+
+**FL Studio.** Options > Manage plugins > Find installed plugins. Then load Hondo as an effect on a Mixer track.
+
+<details>
+<summary>Manual install from the zip files</summary>
+
+- Windows: copy the `Hondo.vst3` folder to `C:\Program Files\Common Files\VST3`.
+- macOS: copy `Hondo.vst3` to `~/Library/Audio/Plug-Ins/VST3` and `Hondo.component` to `~/Library/Audio/Plug-Ins/Components`, then clear the quarantine flag once:
 
 ```bash
 xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/Hondo.vst3 ~/Library/Audio/Plug-Ins/Components/Hondo.component
 ```
 
-**Windows.** Ejecuta `Hondo-1.0.0-Windows-x64-Setup.exe`, o copia la carpeta `Hondo.vst3` a `C:\Program Files\Common Files\VST3`. No necesita nada más instalado. El instalador no lleva firma comercial, así que Windows SmartScreen puede avisar: Más información > Ejecutar de todas formas.
+</details>
 
-**FL Studio.** Options > Manage plugins > Find installed plugins. Hondo aparece como efecto; cárgalo en una pista del Mixer.
+## Use
 
-## Usar
+1. **Frequency** (32 to 256 Hz): set it at the bass note or slightly above. The detected note shows in violet.
+2. **Intensity** (−24 to +24 dB): level of the harmonics. Start between −12 and −4.
+3. **Original bass**: *In* keeps the low end and adds harmonics. *Out* removes what is below Frequency and leaves the harmonics, which frees headroom.
+4. **Output**: match the volume before you compare with bypass.
 
-1. **Frequency** (32 a 256 Hz): ponlo cerca de la fundamental o algo por encima. El visor muestra la nota detectada en violeta; la línea también se arrastra.
-2. **Intensity** (−24 a +24 dB): nivel de los armónicos. A 0 dB tienen la misma energía que el grave del que salen. Empieza entre −12 y −4.
-3. **Original bass**: *In* conserva el grave y suma los armónicos. *Out* quita lo que hay bajo Frequency (24 dB/oct) y deja solo los armónicos: más margen y menos trabajo para altavoces pequeños.
-4. **Output** (−∞ a 0 dB): iguala el volumen antes de comparar.
-5. **Botón de encendido**: bypass sin salto de tiempo. **A/B**: compara dos ajustes.
-
-| Fuente | Frequency | Intensity | Preset |
+| Source | Frequency | Intensity | Preset |
 |---|---|---|---|
-| Bombo | 60 a 80 | −7 a −3 | Kick Body |
-| 808 y sub | 60 a 80 | −6 a 0 | 808 On Phones |
-| Bajo eléctrico | 90 a 110 | −10 a −6 | Electric Bass |
-| Voz | 150 a 180 | −15 a −10 | Vocal Chest |
-| Mezcla | 50 a 70 | −18 a −12 | Mix Floor |
+| Kick | 60 to 80 | −7 to −3 | Kick Body |
+| 808 and sub | 60 to 80 | −6 to 0 | 808 On Phones |
+| Electric bass | 90 to 110 | −10 to −6 | Electric Bass |
+| Voice | 150 to 180 | −15 to −10 | Vocal Chest |
+| Full mix | 50 to 70 | −18 to −12 | Mix Floor |
 
-Si suena áspero, baja Intensity. Si suena a medios en vez de a grave, baja Frequency. Si *Peak guard* se queda encendido, baja Output.
+Harsh? Lower Intensity. Boxy instead of deep? Lower Frequency. *Peak guard* always lit? Lower Output.
 
-**Controles.** Arrastra; Mayús o Cmd/Ctrl para ajuste fino; doble clic para restablecer; clic en la cifra para escribir; rueda; clic derecho para el menú de automatización del DAW. La ventana se escala del 75 al 200 % desde la esquina o el menú de presets.
+Hondo helps most on clean, sine-like bass. A bass that already has strong harmonics changes much less.
 
-**MIDI.** Un efecto de este tipo no usa notas. Para mover un control con un mando, usa el enlace MIDI del DAW (en FL Studio, clic derecho en el parámetro > Link to controller).
+**Controls.** Shift or Cmd/Ctrl for fine drags, double-click to reset, click a value to type it, right-click for your DAW's automation menu. The window scales from 75 to 200 %.
 
-**Presets.** Los tuyos se guardan en `~/Library/Audio/Presets/VD Audio/Hondo` (macOS) o `%APPDATA%\VD Audio\Hondo\Presets` (Windows).
+## Status
 
-## Compilar
+Version 1.0.0 passes its own test suite and pluginval at strictness 10 on Windows and macOS, and auval on macOS. It has been used in FL Studio 2026 on macOS. **FL Studio on Windows and other DAWs have not been tried yet**: if you do, please [open an issue](https://github.com/n5jkdtddgt-png/hondo/issues) and say how it went.
 
-CMake 3.22+ y un compilador C++17. JUCE 9.0.7 se descarga solo, o indica una copia con `-DHONDO_JUCE_PATH=...`.
+Measurements and design notes, in Spanish: [tests](Docs/PRUEBAS.md) and [DSP](Docs/DSP.md).
+
+## Build
+
+CMake 3.22 or later and a C++17 compiler. JUCE 9.0.7 is downloaded automatically.
 
 ```bash
 cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel && ctest --test-dir build --output-on-failure
 ```
 
-Windows: `Installer\build-windows.bat` (Visual Studio 2022). Si está Inno Setup 6, crea también el instalador. `.github/workflows/build.yml` hace lo mismo en GitHub con cada cambio de código, sin necesitar un PC con Windows.
+On Windows, run `Installer\build-windows.bat` with Visual Studio 2022.
 
-## Carpetas
+## License
 
-| | |
-|---|---|
-| `Source/DSP` | Motor en C++ puro: `BassEngine`, `FrequencyProcessor`, `HarmonicGenerator`, `QuadratureNetwork`, `OutputLimiter`, `MeterBus` |
-| `Source/Parameters`, `Source/Presets`, `Source/GUI` | Parámetros, presets y A/B, interfaz |
-| `Tests` | DSP, interfaz, host VST3 externo y capturas |
-| `Tools` | Diseño de la red de cuadratura, material de prueba y mediciones |
-| `Installer` | Instaladores de Windows (Inno Setup) y de macOS (`build-macos-pkg.sh`) |
-| `Docs` | [Diseño del DSP](Docs/DSP.md) y [pruebas](Docs/PRUEBAS.md) |
+Copyright (C) 2026 VD Audio. Free software under the GNU Affero General Public License v3 ([LICENSE](LICENSE)), with no warranty. If you distribute a modified version, offer its source under the same license, and give it another name and other plug-in codes. Third-party notices: [THIRD_PARTY.txt](THIRD_PARTY.txt).
 
-## Licencia
-
-Copyright (C) 2026 VD Audio. Hondo es software libre: puedes usarlo, modificarlo y redistribuirlo según la GNU Affero General Public License, versión 3 ([LICENSE](LICENSE)). Se ofrece sin ninguna garantía. Si distribuyes una versión modificada, tienes que ofrecer su código con la misma licencia.
-
-Usa JUCE bajo AGPLv3, el SDK de VST3 y la tipografía Barlow Semi Condensed, entre otros: [THIRD_PARTY.txt](THIRD_PARTY.txt).
-
-Waves y Renaissance Bass son marcas de Waves Audio Ltd., y VST es una marca de Steinberg Media Technologies GmbH. Se citan solo como referencia; Hondo no tiene relación con ellas.
-
-Los códigos del fabricante (`VdAu`) y del plugin (`Hndo`) no deben cambiar: los proyectos guardados dejarían de encontrarlo. Si publicas una versión modificada, usa otro nombre y otros códigos.
+Hondo's controls follow the working method described in the public manual of Waves Renaissance Bass. The algorithm, code, graphics and presets are original, and it is not claimed to sound the same. Waves and Renaissance Bass are trademarks of Waves Audio Ltd.; VST is a trademark of Steinberg Media Technologies GmbH. Hondo is not affiliated with either.
