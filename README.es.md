@@ -4,9 +4,9 @@
 
 Refuerzo de graves por armónicos. Hondo sigue la nota grave, crea sus armónicos 2 a 6 y los suma a la señal (o los pone en lugar del grave). El oído reconstruye la fundamental a partir de ellos, y el bajo se entiende en altavoces que no pueden reproducirlo.
 
-[![Demo del 808 con y sin Hondo](Docs/demo/poster.png)](Docs/demo/hondo-808-demo.mp4)
+[![Demo del 808 con y sin Hondo](Docs/demo/poster.png)](https://github.com/n5jkdtddgt-png/hondo/raw/main/Docs/demo/hondo-808-demo.mp4)
 
-*Pulsa para ver la demo (27 s): la misma base sin Hondo y con él, primero completa y después en un altavoz pequeño simulado.*
+*Pulsa para descargar el vídeo de la demo (27 s, 2,3 MB): la misma base sin Hondo y con él, primero completa y después en un altavoz pequeño simulado.*
 
 ![Interfaz](Docs/img/interfaz.png)
 

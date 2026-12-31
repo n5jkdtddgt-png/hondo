@@ -6,9 +6,9 @@
 
 ### [⬇ Download for Windows and macOS](https://github.com/n5jkdtddgt-png/hondo/releases/latest)
 
-[![808 demo, with and without Hondo](Docs/demo/poster.png)](Docs/demo/hondo-808-demo.mp4)
+[![808 demo, with and without Hondo](Docs/demo/poster.png)](https://github.com/n5jkdtddgt-png/hondo/raw/main/Docs/demo/hondo-808-demo.mp4)
 
-*Click to watch the demo (27 s): the same beat without and with Hondo, first on full-range speakers, then on a simulated small speaker. The mix level does not change; the 808 alone gains about 14 dB above 150 Hz.*
+*Click to download the demo video (27 s, 2.3 MB): the same beat without and with Hondo, first on full-range speakers, then on a simulated small speaker. The mix level does not change; the 808 alone gains about 14 dB above 150 Hz.*
 
 ![Hondo's window](Docs/img/interfaz.png)
 
