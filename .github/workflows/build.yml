@@ -1,0 +1,49 @@
+# Builds, tests and packages Hondo. Windows runs on every push; macOS only when
+# started by hand, because its minutes cost ten times more in private repositories.
+name: build
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - run: cmake --build build --config Release --parallel
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - name: pluginval, strictness 10
+        run: |
+          Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip
+          Expand-Archive pluginval.zip pluginval
+          $p = Start-Process pluginval/pluginval.exe -Wait -PassThru -NoNewWindow -RedirectStandardOutput pluginval.txt -ArgumentList '--strictness-level','10','--validate-in-process','--validate',"$pwd/build/Hondo_artefacts/Release/VST3/Hondo.vst3"
+          Get-Content pluginval.txt -Tail 20
+          exit $p.ExitCode
+      - name: Installer
+        run: |
+          choco install innosetup --no-progress -y
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" Installer\hondo.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hondo-Windows-x64
+          path: |
+            build/Hondo_artefacts/Release/VST3
+            dist/Hondo-*-Windows-x64-Setup.exe
+
+  macos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: |
+          mkdir -p dist
+          ditto build/Hondo_artefacts/Release/VST3 dist/VST3
+          ditto build/Hondo_artefacts/Release/AU dist/AU
+          ditto -c -k dist Hondo-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: Hondo-macOS-universal, path: Hondo-macOS.zip }
