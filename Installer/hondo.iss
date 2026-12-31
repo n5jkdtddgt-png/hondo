@@ -23,3 +23,5 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Files]
 Source: "..\build\Hondo_artefacts\Release\VST3\Hondo.vst3\*"; DestDir: "{commoncf64}\VST3\Hondo.vst3"; Flags: recursesubdirs ignoreversion
+Source: "..\LICENSE"; DestDir: "{commonpf64}\VD Audio\Hondo"; Flags: ignoreversion
+Source: "..\THIRD_PARTY.txt"; DestDir: "{commonpf64}\VD Audio\Hondo"; Flags: ignoreversion

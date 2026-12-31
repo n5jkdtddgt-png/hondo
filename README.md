@@ -67,4 +67,10 @@ Windows: `Installer\build-windows.bat` (Visual Studio 2022). Si está Inno Setup
 
 ## Licencia
 
-El código se distribuye bajo AGPLv3 (`LICENSE`), la licencia abierta de JUCE. Para distribuirlo con el código cerrado hace falta la licencia propia de JUCE (consulta sus condiciones en juce.com). Tipografía: Barlow Semi Condensed (SIL OFL). El fabricante es «VD Audio» (códigos `VdAu` y `Hndo`). No los cambies en versiones futuras: los proyectos guardados dejarían de encontrar el plugin.
+Copyright (C) 2026 VD Audio. Hondo es software libre: puedes usarlo, modificarlo y redistribuirlo según la GNU Affero General Public License, versión 3 ([LICENSE](LICENSE)). Se ofrece sin ninguna garantía. Si distribuyes una versión modificada, tienes que ofrecer su código con la misma licencia.
+
+Usa JUCE bajo AGPLv3, el SDK de VST3 y la tipografía Barlow Semi Condensed, entre otros: [THIRD_PARTY.txt](THIRD_PARTY.txt).
+
+Waves y Renaissance Bass son marcas de Waves Audio Ltd., y VST es una marca de Steinberg Media Technologies GmbH. Se citan solo como referencia; Hondo no tiene relación con ellas.
+
+Los códigos del fabricante (`VdAu`) y del plugin (`Hndo`) no deben cambiar: los proyectos guardados dejarían de encontrarlo. Si publicas una versión modificada, usa otro nombre y otros códigos.

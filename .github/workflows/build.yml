@@ -3,6 +3,7 @@
 name: build
 on:
   push:
+    branches: [main]
     paths-ignore: ['**.md', 'Docs/**']
   workflow_dispatch:
 permissions:
